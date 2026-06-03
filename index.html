@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Metodo de Thomas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <aside class="panel intro-panel">
+          <div class="brand-mark">T</div>
+          <p class="eyebrow">Metodos numericos</p>
+          <h1>Metodo de Thomas</h1>
+          <p class="lead">
+            Resuelve sistemas tridiagonales Ax = d usando eliminacion hacia
+            adelante y sustitucion hacia atras.
+          </p>
+
+          <div class="quick-facts">
+            <div>
+              <span class="fact-value">O(n)</span>
+              <span class="fact-label">Complejidad</span>
+            </div>
+            <div>
+              <span class="fact-value">3</span>
+              <span class="fact-label">Diagonales</span>
+            </div>
+          </div>
+
+          <div class="formula-box">
+            <span>Entrada</span>
+            <strong>a<sub>i</sub>, b<sub>i</sub>, c<sub>i</sub>, d<sub>i</sub></strong>
+          </div>
+        </aside>
+
+        <section class="calculator">
+          <div class="toolbar panel">
+            <div>
+              <label for="size">Orden del sistema</label>
+              <div class="size-control">
+                <button id="decreaseSize" type="button" aria-label="Disminuir">-</button>
+                <input id="size" type="number" min="2" max="10" value="4" />
+                <button id="increaseSize" type="button" aria-label="Aumentar">+</button>
+              </div>
+            </div>
+            <div class="toolbar-actions">
+              <button class="ghost-button" id="loadExample" type="button">
+                Cargar ejemplo
+              </button>
+              <button class="ghost-button" id="clearValues" type="button">
+                Limpiar
+              </button>
+              <button class="primary-button" id="solve" type="button">
+                Resolver
+              </button>
+            </div>
+          </div>
+
+          <div class="panel input-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Sistema tridiagonal</p>
+                <h2>Datos de entrada</h2>
+              </div>
+              <div class="mode-switch" role="tablist" aria-label="Modo de entrada">
+                <button class="mode-button active" id="matrixMode" type="button">Matriz</button>
+                <button class="mode-button" id="equationMode" type="button">Ecuaciones</button>
+              </div>
+            </div>
+
+            <div class="input-mode active" id="matrixInput">
+              <span class="hint">a: inferior, b: principal, c: superior</span>
+              <div class="table-wrap">
+              <table class="coefficient-table">
+                <thead>
+                  <tr>
+                    <th>i</th>
+                    <th>a<sub>i</sub></th>
+                    <th>b<sub>i</sub></th>
+                    <th>c<sub>i</sub></th>
+                    <th>d<sub>i</sub></th>
+                  </tr>
+                </thead>
+                <tbody id="coefficientRows"></tbody>
+              </table>
+              </div>
+            </div>
+
+            <div class="input-mode" id="equationInput">
+              <span class="hint">Usa variables x1, x2, x3... Ejemplo: 2x1 - x2 = 1</span>
+              <div id="equationRows" class="equation-list"></div>
+            </div>
+          </div>
+
+          <div id="message" class="message" role="status"></div>
+
+          <section class="results-grid">
+            <div class="panel">
+              <div class="section-heading compact">
+                <div>
+                  <p class="eyebrow">Resultado</p>
+                  <h2>Vector solucion</h2>
+                </div>
+              </div>
+              <div id="solution" class="solution-list empty-state">
+                Ingresa los datos y presiona Resolver.
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="section-heading compact">
+                <div>
+                  <p class="eyebrow">Procedimiento</p>
+                  <h2>Calculo paso a paso</h2>
+                </div>
+              </div>
+              <div id="steps" class="steps empty-state">
+                Aqui apareceran los coeficientes modificados y la sustitucion.
+              </div>
+            </div>
+          </section>
+
+          <section class="panel matrix-panel">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow">Forma matricial</p>
+                <h2>Calculo con matriz aumentada</h2>
+              </div>
+            </div>
+            <div id="matrixSteps" class="matrix-steps empty-state">
+              Aqui se mostrara la matriz original y las matrices modificadas.
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
